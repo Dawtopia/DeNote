@@ -1,0 +1,205 @@
+
+/* Settings Window Modal - Desktop Window Style */
+.settings-window {
+  width: 750px;
+  height: 500px;
+  background-color: var(--bg-background);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-color);
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  animation: modal-pop 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.settings-sidebar {
+  width: 200px;
+  background-color: var(--bg-header);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 8px;
+  gap: 4px;
+}
+
+.settings-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 12px 12px 12px;
+  margin-bottom: 4px;
+}
+
+.settings-tab {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  font-family: var(--font-ui);
+}
+
+.settings-tab:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.settings-tab.active {
+  background-color: var(--bg-secondary);
+  color: var(--accent-color);
+}
+
+.settings-spacer {
+  flex: 1;
+}
+
+.settings-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background-color: var(--bg-background);
+  color: var(--text-primary);
+}
+
+.settings-content h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.settings-panel {
+  display: none;
+  animation: fade-in 0.2s ease;
+}
+
+.settings-panel.active {
+  display: block;
+}
+
+.setting-item {
+  margin-bottom: 24px;
+}
+
+.setting-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.setting-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* Form Elements in Settings */
+.settings-content select, 
+.settings-content input[type="text"],
+.settings-content input[type="password"] {
+  width: 100%;
+  padding: 8px 12px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.settings-content select:focus, 
+.settings-content input:focus {
+  border-color: var(--accent-color);
+}
+
+.settings-content select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Range Slider */
+.range-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.settings-content input[type="range"] {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.settings-content input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.settings-content input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.api-key-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+#btn-toggle-key-vis {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0 10px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+#btn-toggle-key-vis:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.settings-actions {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Override modal overlay for settings to align properly */
+#settings-modal {
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

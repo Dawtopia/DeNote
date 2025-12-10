@@ -1,0 +1,124 @@
+
+/* API Key Settings Styling */
+.api-key-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  background-color: var(--bg-primary);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.status-icon {
+  font-size: 14px;
+}
+
+.api-status.configured .status-icon {
+  color: var(--ctp-green);
+}
+
+.api-status.missing .status-icon {
+  color: var(--ctp-red);
+}
+
+.api-input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.api-input-wrapper input {
+  flex: 1;
+}
+
+/* New grouped inputs */
+.api-input-group {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.api-input-group input {
+  flex: 1;
+}
+
+/* API Footer - Symmetric Layout */
+.api-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 0 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.api-security-info {
+  font-size: 12px;
+  color: rgba(205, 214, 244, 0.6);
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.api-button-group {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+#btn-save-key-manual {
+  padding: 0 16px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.api-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+#btn-test-key {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.api-key-wrapper {
+  display: none;
+}
+
+/* Scrollbar Styling for Settings Modal */
+.settings-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.settings-content::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 4px;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+  background: rgba(137, 180, 250, 0.3);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.settings-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(137, 180, 250, 0.5);
+}
+
+/* Firefox scrollbar */
+.settings-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 180, 250, 0.3) var(--bg-primary);
+}

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoteAI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="settings-styles.css" />
+    <link rel="stylesheet" href="settings-secure-styles.css" />
+    <link rel="stylesheet" href="print.css" media="print" />
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="title-bar">
+        <div class="title-bar-content">
+          <div class="menu-bar">
+            <div class="menu-dropdown">
+              <button class="menu-item">File</button>
+              <div class="dropdown-content">
+                <button id="menu-new">New<span class="shortcut">Ctrl+N</span></button>
+                <button id="menu-open">Open<span class="shortcut">Ctrl+O</span></button>
+                <button id="menu-save">Save<span class="shortcut">Ctrl+S</span></button>
+                <button id="menu-save-as">Save As<span class="shortcut">Ctrl+Shift+S</span></button>
+                <div class="menu-separator"></div>
+                <button id="menu-export">Print Page<span class="shortcut">Ctrl+P</span></button>
+                <button id="menu-close-tab">Close Tab<span class="shortcut">Ctrl+W</span></button>
+                <div class="menu-separator"></div>
+                <button id="menu-settings">Settings</button>
+              </div>
+            </div>
+            <div class="menu-dropdown">
+              <button class="menu-item">Edit</button>
+              <div class="dropdown-content">
+                <button id="menu-undo">Undo<span class="shortcut">Ctrl+Z</span></button>
+                <button id="menu-redo">Redo<span class="shortcut">Ctrl+Y</span></button>
+                <div class="menu-separator"></div>
+                <button id="menu-cut">Cut<span class="shortcut">Ctrl+X</span></button>
+                <button id="menu-copy">Copy<span class="shortcut">Ctrl+C</span></button>
+                <button id="menu-paste">Paste<span class="shortcut">Ctrl+V</span></button>
+              </div>
+            </div>
+            <div class="menu-dropdown">
+              <button class="menu-item">View</button>
+              <div class="dropdown-content">
+                <button id="menu-zoom-in">Zoom In<span class="shortcut">Ctrl+Plus</span></button>
+                <button id="menu-zoom-out">Zoom Out<span class="shortcut">Ctrl+Minus</span></button>
+                <button id="menu-zoom-reset">Reset Zoom<span class="shortcut">Ctrl+0</span></button>
+                <div class="menu-separator"></div>
+                <button id="menu-toggle-ai">Toggle AI Sidebar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs-container">
+            <button class="tab-nav-btn" id="tab-prev" title="Previous tabs">‹</button>
+            <div class="tabs-wrapper" id="tabs-wrapper">
+              <!-- Tabs will be dynamically created here -->
+            </div>
+            <button class="tab-nav-btn" id="tab-next" title="Next tabs">›</button>
+            <button class="tab-new-btn" id="tab-new" title="New File">+</button>
+            
+            <div class="search-box">
+              <input type="text" id="search-input" class="search-input" placeholder="Search...">
+              <div class="search-nav">
+                <button id="btn-search-prev" class="search-nav-btn" title="Previous match">‹</button>
+                <span id="search-counter" class="search-counter">0/0</span>
+                <button id="btn-search-next" class="search-nav-btn" title="Next match">›</button>
+              </div>
+              <button id="btn-search-clear" class="search-clear-btn" title="Clear search">✕</button>
+            </div>
+          </div>
+          
+          <div class="format-toolbar">
+            <div class="heading-dropdown">
+              <button id="btn-heading" class="format-btn" title="Text Style">
+                <span style="font-weight: 700; font-size: 15px;">H</span>
+              </button>
+              <div class="heading-dropdown-content">
+                <button id="btn-head-0">Paragraph</button>
+                <button id="btn-head-1" style="font-weight: 700; font-size: 16px;">Heading 1</button>
+                <button id="btn-head-2" style="font-weight: 600; font-size: 14px;">Heading 2</button>
+                <button id="btn-head-3" style="font-weight: 600; font-size: 13px;">Heading 3</button>
+              </div>
+            </div>
+            
+            <div class="align-dropdown">
+              <button id="btn-align" class="format-btn" title="Text Alignment">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"/>
+                </svg>
+              </button>
+              <div class="align-dropdown-content">
+                <button id="btn-align-left" title="Align Left">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 8px;">
+                     <path d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"/>
+                  </svg>
+                  Align Left
+                  <span class="shortcut">Ctrl+L</span>
+                </button>
+                <button id="btn-align-center" title="Align Center">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 8px;">
+                     <path d="M3 6h18v2H3V6zm3 5h12v2H6v-2zm-3 5h18v2H3v-2z"/>
+                  </svg>
+                  Align Center
+                  <span class="shortcut">Ctrl+E</span>
+                </button>
+                <button id="btn-align-right" title="Align Right">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 8px;">
+                     <path d="M3 6h18v2H3V6zm6 5h12v2H9v-2zm-6 5h18v2H3v-2z"/>
+                  </svg>
+                  Align Right
+                  <span class="shortcut">Ctrl+R</span>
+                </button>
+                <button id="btn-align-justify" title="Justify">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right: 8px;">
+                     <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+                  </svg>
+                  Justify
+                  <span class="shortcut">Ctrl+J</span>
+                </button>
+              </div>
+            </div>
+            <div class="menu-separator" style="height: 16px; width: 1px; background-color: var(--border-color); margin: 0 4px;"></div>
+            
+            <button id="btn-bold" class="format-btn" title="Bold (Ctrl+B)"><b>B</b></button>
+            <button id="btn-italic" class="format-btn" title="Italic (Ctrl+I)"><i>I</i></button>
+            <button id="btn-underline" class="format-btn" title="Underline (Ctrl+U)"><u>U</u></button>
+            
+            <div class="list-dropdown">
+              <button id="btn-list" class="format-btn" title="Lists">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                  <circle cx="2" cy="3" r="1.5"/>
+                  <rect x="5" y="2" width="9" height="2" rx="1"/>
+                  <circle cx="2" cy="8" r="1.5"/>
+                  <rect x="5" y="7" width="9" height="2" rx="1"/>
+                  <circle cx="2" cy="13" r="1.5"/>
+                  <rect x="5" y="12" width="9" height="2" rx="1"/>
+                </svg>
+              </button>
+              <div class="list-dropdown-content">
+                <button id="btn-bullet-list">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" style="margin-right: 8px;">
+                    <circle cx="2" cy="8" r="1.5"/>
+                    <rect x="5" y="7" width="9" height="2" rx="1"/>
+                    <circle cx="2" cy="3" r="1.5"/>
+                    <rect x="5" y="2" width="9" height="2" rx="1"/>
+                    <circle cx="2" cy="13" r="1.5"/>
+                    <rect x="5" y="12" width="9" height="2" rx="1"/>
+                  </svg>
+                  Bulleted list
+                </button>
+                <button id="btn-numbered-list">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" style="margin-right: 8px;">
+                    <text x="0" y="12" font-family="monospace" font-size="10" font-weight="bold">1.</text>
+                    <rect x="5" y="7" width="9" height="2" rx="1"/>
+                  </svg>
+                  Numbered list
+                </button>
+                <button id="btn-check-list">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" style="margin-right: 8px;">
+                    <path d="M13.485 1.431a1.473 1.473 0 0 1 2.104 2.062l-7.84 9.801a1.473 1.473 0 0 1-2.12.04L1.431 9.265a1.473 1.473 0 0 1 2.07-2.096l2.872 2.84 6.784-8.482a.379.379 0 0 1 .328-.096Z"/>
+                  </svg>
+                  Check list
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-controls">
+            <button id="ai-toggle" class="ai-toggle-btn" title="Toggle AI Assistant">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 2L14.4 7.2L20 9.6L14.4 12L12 17.2L9.6 12L4 9.6L9.6 7.2L12 2Z" />
+              </svg>
+              <span>Ask AI</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      
+      <div class="main-content">
+        <div class="editor-container">
+          <!-- Quill Editor Container -->
+          <div id="editor-container"></div>
+        </div>
+
+        <!-- Resize Handle -->
+        <div id="resize-handle" class="resize-handle hidden"></div>
+
+        <!-- AI Sidebar -->
+        <div id="ai-sidebar" class="ai-sidebar hidden">
+          <div class="chat-history" id="chat-history">
+            <div class="system-message">
+              Hi! I can read your note and help you write, edit, summarize, or brainstorm.
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea id="chat-input" placeholder="Ask AI anything..." rows="1"></textarea>
+              <button id="btn-send-chat">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div id="word-count">0 words</div>
+        <div class="status-separator">|</div>
+        <div id="char-count">0 characters</div>
+      </div>
+    </div>
+
+    <!-- API Key Modal -->
+    <div id="api-key-modal" class="modal-overlay hidden">
+      <div class="modal">
+        <h3>Enter Groq API Key</h3>
+        <p>To use the AI features, you need a Groq API key. The key will be stored locally on your device.</p>
+        <div class="modal-hint">
+          Don't have a key? <a href="https://console.groq.com/keys" target="_blank">Get one here</a>
+        </div>
+        <input type="password" id="api-key-input" placeholder="gsk_...">
+        <div class="modal-buttons">
+          <button id="btn-cancel-key" class="btn-secondary">Cancel</button>
+          <button id="btn-save-key" class="btn-primary">Save Key</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Confirmation Modal -->
+    <div id="save-confirm-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <h3>Unsaved Changes</h3>
+        <p>You have not saved this file. Do you want to save?</p>
+        <div class="modal-buttons">
+          <button id="save-confirm-save" class="btn-primary">Save</button>
+          <button id="save-confirm-dont" class="btn-secondary">Don't Save</button>
+          <button id="save-confirm-cancel" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="settings-window">
+        <div class="settings-sidebar">
+          <div class="settings-title">Settings</div>
+          <button class="settings-tab active" data-tab="general">General</button>
+          <button class="settings-tab" data-tab="editor">Editor</button>
+          <button class="settings-tab" data-tab="ai">AI Assistant</button>
+          <div class="settings-spacer"></div>
+          <button class="settings-tab" data-tab="about">About</button>
+        </div>
+        <div class="settings-content">
+          <!-- General Tab -->
+          <div id="tab-general" class="settings-panel active">
+            <h2>General</h2>
+            <div class="setting-item">
+              <label>Appearance</label>
+              <select id="setting-theme">
+                <option value="dark">Deep Cosmos (Dark)</option>
+                <!-- Future: Light Mode -->
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>Window Title</label>
+              <input type="text" id="setting-window-title" placeholder="NoteAI" disabled value="NoteAI">
+            </div>
+          </div>
+
+          <!-- Editor Tab -->
+          <div id="tab-editor" class="settings-panel">
+            <h2>Editor</h2>
+            <div class="setting-item">
+              <label>Font Family</label>
+              <select id="setting-font-family">
+                <option value="'Inter', sans-serif">Inter (Default)</option>
+                <option value="'JetBrains Mono', monospace">JetBrains Mono (Code)</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>Font Size</label>
+              <div class="range-wrapper">
+                <input type="range" id="setting-font-size-range" min="12" max="32" value="16" step="1">
+                <span id="setting-font-size-value">16px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tab -->
+          <div id="tab-ai" class="settings-panel">
+            <h2>AI Assistant</h2>
+            
+            <div class="setting-item">
+              <label>AI Provider</label>
+              <select id="setting-ai-provider">
+                <option value="groq">Groq (Fast & Free)</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="claude">Anthropic Claude</option>
+                <option value="openai">OpenAI</option>
+              </select>
+              <p class="setting-desc">Choose your preferred AI provider</p>
+            </div>
+            
+            <div class="setting-item">
+              <label>API Key</label>
+              <div class="api-status" id="api-key-status">
+                <span class="status-icon">○</span> 
+                <span class="status-text">Checking...</span>
+              </div>
+              
+              <div class="api-input-group">
+                <input type="password" id="setting-api-key" placeholder="Paste API key here..." autocomplete="off">
+                <button id="btn-save-key-manual" class="btn-secondary">Save</button>
+              </div>
+              
+              <div class="api-footer">
+                <p class="api-security-info">Key stored securely in system keychain</p>
+                <div class="api-button-group">
+                  <button id="btn-test-key" class="btn-secondary small">Test Connection</button>
+                  <a id="get-key-link" href="https://console.groq.com/keys" target="_blank" class="btn-secondary small">Get API Key</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="setting-item">
+              <label>AI Model</label>
+              <select id="setting-ai-model">
+                <option>Loading models...</option>
+              </select>
+              <p class="setting-desc">Models loaded based on your provider and API key</p>
+            </div>
+          </div>
+
+          <!-- About Tab -->
+          <div id="tab-about" class="settings-panel">
+            <h2>About NoteAI</h2>
+            <p>Version 0.1.0</p>
+            <p>A fast, AI-powered markdown editor built with Tauri.</p>
+          </div>
+
+          <div class="settings-actions">
+            <button id="btn-close-settings" class="btn-primary">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quill JS -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="main.js" type="module"></script>
+    <script src="settings-logic.js" type="module"></script>
+  </body>
+</html>

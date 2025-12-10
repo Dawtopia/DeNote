@@ -1,0 +1,165 @@
+/* ============================================
+   AI ASSISTANT TAB - CLEAN & SIMPLE
+   ============================================ */
+
+/* Section Grouping - Minimal */
+.settings-section {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(137, 180, 250, 0.1);
+}
+
+.settings-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ctp-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px 0;
+  opacity: 0.8;
+}
+
+/* Enhanced Selects - FIX WHITE HOVER */
+.large-select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.large-select:hover {
+  border-color: var(--ctp-blue);
+  /* REMOVED: background color change that caused white */
+}
+
+.large-select:focus {
+  outline: none;
+  border-color: var(--ctp-blue);
+}
+
+/* Status Badge - Compact */
+.api-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(30, 30, 46, 0.5);
+  border: 1px solid rgba(137, 180, 250, 0.2);
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.api-status-badge.configured {
+  border-color: var(--ctp-green);
+  color: var(--ctp-green);
+}
+
+.api-status-badge.missing {
+  border-color: var(--ctp-red);
+  color: var(--ctp-red);
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.api-key-input {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(137, 180, 250, 0.3);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.api-key-input:focus {
+  outline: none;
+  border-color: var(--ctp-blue);
+}
+
+/* Buttons - Simplified */
+.btn-primary {
+  padding: 10px 20px;
+  background: var(--ctp-blue);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--ctp-sapphire);
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--ctp-blue);
+  border: 1px solid var(--ctp-blue);
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: rgba(137, 180, 250, 0.1);
+}
+
+.btn-link {
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--ctp-mauve);
+  border: none;
+  font-weight: 500;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--ctp-pink);
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Help Text - Compact */
+.setting-help {
+  font-size: 11px;
+  color: rgba(205, 214, 244, 0.5);
+  margin: 8px 0 0 0;
+  padding: 8px;
+  background: rgba(137, 180, 250, 0.03);
+  border-left: 2px solid rgba(137, 180, 250, 0.3);
+  border-radius: 4px;
+}
+
+/* Hide old structure */
+.api-key-container,
+.api-input-wrapper,
+.api-actions {
+  display: none;
+}

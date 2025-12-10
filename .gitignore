@@ -1,0 +1,159 @@
+# ========================================
+# Node.js / NPM
+# ========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+package-lock.json.bak
+.npm
+.yarn-integrity
+
+# ========================================
+# Tauri / Rust
+# ========================================
+# Rust build artifacts
+src-tauri/target/
+src-tauri/Cargo.lock
+
+# Tauri build outputs
+src-tauri/gen/
+src-tauri/WixTools/
+
+# ========================================
+# Build Outputs
+# ========================================
+dist/
+dist-ssr/
+build/
+out/
+*.exe
+*.msi
+*.dmg
+*.deb
+*.AppImage
+*.app
+
+# ========================================
+# Environment & Secrets
+# ========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+
+# API Keys (extra safety)
+*api-key*
+*secret*
+!src-tauri/src/lib.rs
+
+# ========================================
+# OS Files
+# ========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ========================================
+# IDE / Editor
+# ========================================
+# VSCode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# JetBrains (IntelliJ, WebStorm, RustRover, etc)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*.swn
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ========================================
+# Logs
+# ========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ========================================
+# Temporary Files
+# ========================================
+*.tmp
+*.temp
+*.cache
+*.local
+.cache/
+
+# ========================================
+# Testing
+# ========================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ========================================
+# Misc
+# ========================================
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compressed files (if not needed)
+# *.zip
+# *.tar.gz
+# *.rar
