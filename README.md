@@ -164,7 +164,7 @@ npm run tauri build
 
 ```
 DeNote/
-├── src/                          # Frontend
+├── src/                         # Frontend
 │   ├── index.html               # Main UI (363 lines)
 │   ├── main.js                  # Core logic (1589 lines)
 │   ├── settings-logic.js        # Settings functionality
@@ -175,13 +175,13 @@ DeNote/
 │
 ├── src-tauri/                   # Backend (Rust)
 │   ├── src/
-│   │   └── lib.rs              # Tauri commands & AI handlers (391 lines)
-│   ├── Cargo.toml              # Rust dependencies
-│   ├── tauri.conf.json         # Tauri configuration
-│   └── icons/                  # Application icons
+│   │   └── lib.rs               # Tauri commands & AI handlers (391 lines)
+│   ├── Cargo.toml               # Rust dependencies
+│   ├── tauri.conf.json          # Tauri configuration
+│   └── icons/                   # Application icons
 │
 ├── .gitignore                   # Git ignore rules
-├── .gitattributes              # Line ending normalization
+├── .gitattributes               # Line ending normalization
 ├── package.json                 # Node.js dependencies
 └── README.md                    # This file
 ```
@@ -229,7 +229,7 @@ This project demonstrates:
 
 ## 📸 Screenshots
 
-> _Coming soon - Add screenshots of your app here_
+> _Coming soon_
 
 ## 👨‍💻 About
 
@@ -242,7 +242,6 @@ This project was built as part of my portfolio to showcase full-stack developmen
 - UI/UX design
 
 **Built by:** [Dawtopia](https://github.com/Dawtopia)  
-**Repository:** [github.com/Dawtopia/DeNote](https://github.com/Dawtopia/DeNote)
 
 ---
 
